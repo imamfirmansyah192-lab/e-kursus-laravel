@@ -97,6 +97,16 @@
             height:120px;
         }
 
+        select{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    background:#f1f5f9;
+    margin-bottom:20px;
+    outline:none;
+}
+
         .btn{
             padding:15px 30px;
             border:none;
@@ -129,11 +139,20 @@
             color:#64748b;
         }
 
-        .delete{
-            text-decoration:none;
-            color:#ef4444;
-            font-weight:500;
-        }
+.delete{
+    display:inline-block;
+    padding:8px 18px;
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    transition:.3s;
+    font-size:14px;
+}
+
+.delete:hover{
+    background:#dc2626;
+}
 
     </style>
 
@@ -207,6 +226,28 @@
                 <textarea name="description"
                           placeholder="Deskripsi Kursus"></textarea>
 
+                          <label>Hari</label>
+
+<select name="day">
+
+    <option value="Senin">Senin</option>
+    <option value="Selasa">Selasa</option>
+    <option value="Rabu">Rabu</option>
+    <option value="Kamis">Kamis</option>
+    <option value="Jumat">Jumat</option>
+    <option value="Sabtu">Sabtu</option>
+    <option value="Minggu">Minggu</option>
+
+</select>
+
+<label>Jam Mulai</label>
+
+<input type="time" name="start_time">
+
+<label>Jam Selesai</label>
+
+<input type="time" name="end_time">
+
                 <button type="submit" class="btn">
                     Tambah Kursus
                 </button>
@@ -219,31 +260,48 @@
 
             <table>
 
-                <tr>
-                    <th>No</th>
-                    <th>Kursus</th>
-                    <th>Mentor</th>
-                    <th>Deskripsi</th>
-                    <th>Aksi</th>
-                </tr>
+<tr>
+    <th>No</th>
+    <th>Kursus</th>
+    <th>Mentor</th>
+    <th>Hari</th>
+    <th>Jam</th>
+    <th>Deskripsi</th>
+    <th>Aksi</th>
+</tr>
 
                 @foreach($course as $item)
 
-                <tr>
+<tr>
 
-                    <td>{{ $loop->iteration }}</td>
+    <td>{{ $loop->iteration }}</td>
 
-                    <td>{{ $item->title }}</td>
+    <td>{{ $item->title }}</td>
 
-                    <td>{{ $item->mentor->name }}</td>
+    <td>{{ $item->mentor->name }}</td>
 
-                    <td>{{ $item->description }}</td>
+    <td>{{ $item->day }}</td>
 
-                    <td>
+    <td>
+        {{ substr($item->start_time,0,5) }}
+        -
+        {{ substr($item->end_time,0,5) }}
+    </td>
 
-                        <a href="/course/delete/{{ $item->id }}" class="delete">
-                            Hapus
-                        </a>
+    <td>{{ $item->description }}</td>
+
+    <td>
+
+<a href="#"
+   class="delete"
+   onclick="hapusCourse({{ $item->id }})">
+
+    Hapus
+
+</a>
+    </td>
+
+</tr>
 
                     </td>
 
@@ -256,6 +314,41 @@
         </div>
 
     </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
 
+function hapusCourse(id){
+
+Swal.fire({
+
+title:'Hapus Kursus?',
+
+text:'Data yang sudah dihapus tidak dapat dikembalikan.',
+
+icon:'warning',
+
+showCancelButton:true,
+
+confirmButtonText:'Ya, Hapus',
+
+cancelButtonText:'Batal',
+
+confirmButtonColor:'#ef4444',
+
+cancelButtonColor:'#64748b'
+
+}).then((result)=>{
+
+if(result.isConfirmed){
+
+window.location="/course/delete/"+id;
+
+}
+
+})
+
+}
+
+</script>
 </body>
 </html>

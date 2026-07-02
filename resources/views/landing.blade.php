@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -346,6 +345,43 @@
                 padding:100px 30px;
             }
 
+            .search-box{
+
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+
+}
+
+.search-box input{
+
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    outline:none;
+
+}
+
+.btn-search{
+
+    padding:15px 25px;
+    border:none;
+    border-radius:15px;
+    background:#8b5cf6;
+    color:white;
+    cursor:pointer;
+
+}
+
+.btn-search:hover{
+
+    background:#7c3aed;
+
+}
+
         }
 
     </style>
@@ -384,16 +420,6 @@
                 bersama mentor profesional dengan tampilan belajar
                 modern dan interaktif.
             </p>
-
-            <div class="hero-btn">
-                <button class="btn1">
-                    Explore Kursus
-                </button>
-
-                <button class="btn2">
-                    Lihat Mentor
-                </button>
-            </div>
 
         </div>
 

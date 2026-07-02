@@ -7,7 +7,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <style>
 
         *{
@@ -139,14 +138,38 @@
             font-weight:500;
         }
 
-        .edit{
-            color:#7c3aed;
-        }
+.action{
+    display:flex;
+    gap:10px;
+}
 
-        .delete{
-            color:#ef4444;
-        }
+.edit,
+.delete{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
 
+.edit{
+    background:#8b5cf6;
+}
+
+.edit:hover{
+    background:#7c3aed;
+}
+
+.delete{
+    background:#ef4444;
+}
+
+.delete:hover{
+    background:#dc2626;
+}
     </style>
 
 </head>
@@ -241,15 +264,26 @@
 
                     <td>{{ $item->job }}</td>
 
-                    <td class="action">
+<td>
 
-                        <a href="/mentor/edit/{{ $item->id }}" class="edit">
-                            Edit
-                        </a>
+    <div class="action">
 
-                        <a href="/mentor/delete/{{ $item->id }}" class="delete">
-                            Hapus
-                        </a>
+        <a href="/mentor/edit/{{ $item->id }}"
+           class="edit">
+            Edit
+        </a>
+
+<a href="#"
+   class="delete"
+   onclick="hapusMentor({{ $item->id }})">
+
+    Hapus
+
+</a>
+
+    </div>
+
+</td>
 
                     </td>
 
@@ -262,6 +296,41 @@
         </div>
 
     </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
 
+function hapusMentor(id){
+
+Swal.fire({
+
+title:'Hapus Mentor?',
+
+text:'Data yang sudah dihapus tidak dapat dikembalikan.',
+
+icon:'warning',
+
+showCancelButton:true,
+
+confirmButtonText:'Ya, Hapus',
+
+cancelButtonText:'Batal',
+
+confirmButtonColor:'#ef4444',
+
+cancelButtonColor:'#64748b'
+
+}).then((result)=>{
+
+if(result.isConfirmed){
+
+window.location="/mentor/delete/"+id;
+
+}
+
+})
+
+}
+
+</script>
 </body>
 </html>

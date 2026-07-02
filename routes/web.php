@@ -9,6 +9,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MemberCourseController;
 
 use App\Models\User;
 use App\Models\Course;
@@ -44,3 +45,9 @@ Route::get('/anggota/delete/{id}', [AnggotaController::class, 'delete']);
 
 //halaman anggota
 Route::get('/member', [MemberController::class, 'dashboard']);
+
+Route::get('/member/course', [MemberCourseController::class, 'index']);
+Route::post('/member/course/{id}', [MemberCourseController::class, 'store']);
+Route::get('/member/mycourse', [MemberCourseController::class, 'myCourse']);
+
+Route::get('/member/course/delete/{id}', [MemberCourseController::class,'delete']);

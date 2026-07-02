@@ -41,17 +41,24 @@ class AnggotaController extends Controller
 
     }
 
-    public function update(Request $request, $id)
+public function update(Request $request, $id)
+{
+
+    $anggota = User::find($id);
+
+    $anggota->name = $request->name;
+    $anggota->username = $request->username;
+
+    if($request->password != "")
     {
-
-        User::find($id)->update([
-            'name' => $request->name,
-            'username' => $request->username
-        ]);
-
-        return redirect('/anggota');
-
+        $anggota->password = Hash::make($request->password);
     }
+
+    $anggota->save();
+
+    return redirect('/anggota');
+
+}
 
     public function delete($id)
     {

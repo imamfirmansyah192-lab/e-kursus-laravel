@@ -23,18 +23,23 @@ class CourseController extends Controller
 
     }
 
-    public function store(Request $request)
-    {
+public function store(Request $request)
+{
 
-        Course::create([
-            'mentor_id' => $request->mentor_id,
-            'title' => $request->title,
-            'description' => $request->description
-        ]);
+    Course::create([
 
-        return redirect('/course');
+        'mentor_id'   => $request->mentor_id,
+        'title'       => $request->title,
+        'description' => $request->description,
+        'day'         => $request->day,
+        'start_time'  => $request->start_time,
+        'end_time'    => $request->end_time
 
-    }
+    ]);
+
+    return redirect('/course');
+
+}
 
     public function delete($id)
     {
