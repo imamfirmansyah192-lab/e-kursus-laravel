@@ -341,6 +341,38 @@ function hapus(id){
 
 }
 
+function ambilKursus(id){
+
+    Swal.fire({
+
+        title:'Ambil Kursus?',
+
+        text:'Apakah Anda yakin ingin mengambil kursus ini?',
+
+        icon:'question',
+
+        showCancelButton:true,
+
+        confirmButtonColor:'#8b5cf6',
+
+        cancelButtonColor:'#64748b',
+
+        confirmButtonText:'Ya, Ambil',
+
+        cancelButtonText:'Batal'
+
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            document.getElementById('form-'+id).submit();
+
+        }
+
+    });
+
+}
+
 </script>
 </body>
 
